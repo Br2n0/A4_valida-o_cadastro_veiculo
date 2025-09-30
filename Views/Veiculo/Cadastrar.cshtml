@@ -1,0 +1,139 @@
+@model Validacoes.Models.VeiculoViewModel
+
+@{
+    ViewData["Title"] = "Cadastro de Veículo";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="text-center mb-0">
+                        <i class="fas fa-car"></i> Cadastro de Veículo
+                    </h2>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Sucesso"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["Sucesso"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("Cadastrar", "Veiculo", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+                    {
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    @Html.LabelFor(m => m.Placa, new { @class = "form-label" })
+                                    @Html.TextBoxFor(m => m.Placa, new { @class = "form-control", placeholder = "ABC1D23", style = "text-transform: uppercase;" })
+                                    @Html.ValidationMessageFor(m => m.Placa, "", new { @class = "text-danger small" })
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    @Html.LabelFor(m => m.Renavam, new { @class = "form-label" })
+                                    @Html.TextBoxFor(m => m.Renavam, new { @class = "form-control", placeholder = "12345678901", maxlength = "11" })
+                                    @Html.ValidationMessageFor(m => m.Renavam, "", new { @class = "text-danger small" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(m => m.Chassi, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.Chassi, new { @class = "form-control", placeholder = "9BWZZZ377VT004251", maxlength = "17", style = "text-transform: uppercase;" })
+                            @Html.ValidationMessageFor(m => m.Chassi, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    @Html.LabelFor(m => m.AnoFabricacao, new { @class = "form-label" })
+                                    @Html.TextBoxFor(m => m.AnoFabricacao, new { @class = "form-control", type = "number", min = "1980", max = "2025" })
+                                    @Html.ValidationMessageFor(m => m.AnoFabricacao, "", new { @class = "text-danger small" })
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    @Html.LabelFor(m => m.AnoModelo, new { @class = "form-label" })
+                                    @Html.TextBoxFor(m => m.AnoModelo, new { @class = "form-control", type = "number", min = "1980", max = "2026" })
+                                    @Html.ValidationMessageFor(m => m.AnoModelo, "", new { @class = "text-danger small" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    @Html.LabelFor(m => m.TipoCombustivel, new { @class = "form-label" })
+                                    @Html.DropDownListFor(m => m.TipoCombustivel, 
+                                        new SelectList(new[]
+                                        {
+                                            new { Value = "", Text = "Selecione..." },
+                                            new { Value = "Gasolina", Text = "Gasolina" },
+                                            new { Value = "Diesel", Text = "Diesel" },
+                                            new { Value = "Etanol", Text = "Etanol" },
+                                            new { Value = "Flex", Text = "Flex" },
+                                            new { Value = "Elétrico", Text = "Elétrico" },
+                                            new { Value = "GNV", Text = "GNV" }
+                                        }, "Value", "Text"), 
+                                        new { @class = "form-select" })
+                                    @Html.ValidationMessageFor(m => m.TipoCombustivel, "", new { @class = "text-danger small" })
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    @Html.LabelFor(m => m.ValorSeguro, new { @class = "form-label" })
+                                    <div class="input-group">
+                                        <span class="input-group-text">R$</span>
+                                        @Html.TextBoxFor(m => m.ValorSeguro, new { @class = "form-control", type = "number", step = "0.01", min = "500", placeholder = "0,00" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.ValorSeguro, "", new { @class = "text-danger small" })
+                                    <small class="form-text text-muted">Obrigatório para veículos com ano modelo superior a 2010</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(m => m.NomeProprietario, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.NomeProprietario, new { @class = "form-control", placeholder = "Nome completo do proprietário" })
+                            @Html.ValidationMessageFor(m => m.NomeProprietario, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="@Url.Action("Index", "Veiculo")" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-arrow-left"></i> Voltar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Cadastrar Veículo
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Converter placa e chassi para maiúsculo
+        document.getElementById('Placa').addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+        });
+        
+        document.getElementById('Chassi').addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+        });
+        
+        // Máscara para RENAVAM (apenas números)
+        document.getElementById('Renavam').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+}

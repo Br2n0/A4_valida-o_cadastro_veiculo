@@ -1,0 +1,44 @@
+﻿@model Validacoes.Models.UsuarioViewModel;
+
+<h2>CADASTRO DE USUARIO</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="form-group">
+        @Html.LabelFor(m => m.Nome)   
+        @Html.TextBoxFor(m => m.Nome, htmlAttributes: new {@class = "form-control"})
+        @Html.ValidationMessageFor(m => m.Nome, message:"", htmlAttributes: new {@class = "text-danger"})
+    </div>
+    
+    <div class="form-group">
+        @Html.LabelFor(m => m.CPF)   
+        @Html.TextBoxFor(m => m.CPF, htmlAttributes: new {@class = "form-control"})
+        @Html.ValidationMessageFor(m => m.CPF, message:"", htmlAttributes: new {@class = "text-danger"})
+    </div>
+    
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email)   
+        @Html.TextBoxFor(m => m.Email, htmlAttributes: new {@class = "form-control"})
+        @Html.ValidationMessageFor(m => m.Email, message:"", htmlAttributes: new {@class = "text-danger"})
+    </div>
+    
+    <div class="form-group">
+        @Html.LabelFor(m => m.Senha)   
+        @Html.TextBoxFor(m => m.Senha, htmlAttributes: new {@class = "form-control"})
+        @Html.ValidationMessageFor(m => m.Senha, message:"", htmlAttributes: new {@class = "text-danger"})
+    </div>
+    
+    <div class="form-group">
+        @Html.LabelFor(m => m.Idade)   
+        @Html.TextBoxFor(m => m.Idade, htmlAttributes: new {@class = "form-control"})
+        @Html.ValidationMessageFor(m => m.Idade, message:"", htmlAttributes: new {@class = "text-danger"})
+    </div>
+    
+    <div class="form-group">
+        @Html.LabelFor(m => m.Telefone)   
+        @Html.TextBoxFor(m => m.Telefone, htmlAttributes: new {@class = "form-control"})
+        @Html.ValidationMessageFor(m => m.Telefone, message:"", htmlAttributes: new {@class = "text-danger"})
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+}
